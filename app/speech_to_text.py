@@ -1,0 +1,16 @@
+import speech_recognition as sr
+
+def convert_speech_to_text():
+
+    recognizer = sr.Recognizer()
+
+    with sr.Microphone() as source:
+        print("Speak now...")
+        audio = recognizer.listen(source)
+
+    try:
+        text = recognizer.recognize_google(audio)
+        return text
+
+    except:
+        return "Could not understand audio"
